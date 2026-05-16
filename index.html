@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spain: A New Beginning</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #game-container {
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+            max-width: 650px;
+            width: 100%;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            color: #4a90e2;
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #story-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #b0b0b0;
+            text-align: justify;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+            border: 1px solid #444;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #4a90e2;
+            color: white;
+            border-color: #4a90e2;
+            transform: translateY(-2px);
+        }
+
+        .btn-restart {
+            background-color: #d9534f;
+            color: white;
+            text-align: center;
+        }
+        .btn-restart:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <h2 id="scene-title">Introduction</h2>
+        <div id="story-text">Loading the story...</div>
+        <div id="choices-container" class="btn-container"></div>
+    </div>
+
+    <script>
+        const storyNodes = {
+            start: {
+                title: "Stranded in Spain",
+                text: "You are Player 1. You have just entered Spain illegally. You are desperately trying to get legal status, but you need money, and absolutely no one is willing to help you. <br><br>Suddenly, Player 2 (a businessman) approaches you. He offers to help you get on your feet, but on one condition: he wants you to enter into a long-term partnership with him. You also learn that Player 3 is already receiving help from P2 and has agreed to be his partner. What do you do?",
+                choices: [
+                    { text: "Agree to be his partner (Gain trust & true friendship).", nextNode: 'choose_1_stable' },
+                    { text: "Reject the offer (Keep your distance, remain neutral).", nextNode: 'choose_2_distant' },
+                    { text: "Play a bluff. Agree now, but try to outplay P2 later.", nextNode: 'choose_3_bluff' }
+                ]
+            },
+            
+            // PATH 1: AGREED TO PARTNERSHIP
+            choose_1_stable: {
+                title: "Building Trust",
+                text: "You agree to the partnership. Thanks to Player 2's support, you gain a true friend and solid backing. Time passes, you get stable in Spain, clear all your initial debts, and manage to accumulate <b>$10,000</b> in extra savings. <br><br>Now that you have spare capital, how do you want to utilize it?",
+                choices: [
+                    { text: "Option A: Start your first business with P2 (50/50 split of money vs. labor).", nextNode: 'path_a_business' },
+                    { text: "Option B: Lend your $10,000 savings to P2 (Risk-free, halal structure).", nextNode: 'path_b_lend' },
+                    { text: "Option C: Send the money back home to your parents.", nextNode: 'path_c_parents' },
+                    { text: "Option D: Spend the money entirely on yourself.", nextNode: 'path_d_self' }
+                ]
+            },
+            path_a_business: {
+                title: "The 50/50 Venture",
+                text: "", // Generated dynamically below
+                choices: [
+                    { text: "Form the 33/33/33 Ultimate Alliance", nextNode: 'dream_life_ending' }
+                ]
+            },
+            path_b_lend: {
+                title: "Safe Keeping",
+                text: "", // Generated dynamically below
+                choices: [
+                    { text: "Form the 33/33/33 Ultimate Alliance", nextNode: 'dream_life_ending' }
+                ]
+            },
+            path_c_parents: {
+                title: "Sent Back Home",
+                text: "You send your extra savings to your parents. Without your direct control, they invest it into traditional assets like local land, or spend it on immediate needs. Down the road, you realize this means you will eventually have to return to your homeland. However, this has no negative impact on your future partnership here. <br><br>Next step: You still help Player 3 get stable in Europe, bringing the trio together.",
+                choices: [
+                    { text: "Form the 33/33/33 Ultimate Alliance", nextNode: 'dream_life_ending' }
+                ]
+            },
+            path_d_self: {
+                title: "Personal Investment",
+                text: "You decide to spend the money entirely on yourself. Your immediate lifestyle improves temporarily, but it doesn't alter your long-term standing or partnership with P2. <br><br>Next step: You stick by your word, helping Player 3 get established in Europe so all three of you can merge your strengths.",
+                choices: [
+                    { text: "Form the 33/33/33 Ultimate Alliance", nextNode: 'dream_life_ending' }
+                ]
+            },
+            dream_life_ending: {
+                title: "The Ultimate Success - Ending",
+                text: "<b>SUCCESS!</b> Player 1, Player 2, and Player 3 combine forces. You pool equal investment and equal labor into a 33/33/33 split. Total unity proves to be your ultimate strength, opening the gates to your dream lives. Financial independence achieved!",
+                choices: [{ text: "Play Again", nextNode: 'start', isRestart: true }]
+            },
+
+            // PATH 2: DISTANT / NEUTRAL
+            choose_2_distant: {
+                title: "Keeping your Distance",
+                text: "You decline the partnership. You stay distant, but Player 2 remains neutral toward you. You struggle through on your own. <br><br>Later on, Player 3 is about to arrive in Europe. Player 2 approaches you and asks a favor: Can you help Player 3 get stable once he arrives?",
+                choices: [
+                    { text: "Agree to help Player 3.", nextNode: 'agree_p3' },
+                    { text: "Refuse to help Player 3.", nextNode: 'refuse_p3' }
+                ]
+            },
+            agree_p3: {
+                title: "A Second Chance",
+                text: "You agree to help Player 3 get settled. Impressed by your selflessness, Player 2 and Player 3 approach you with a fresh offer to form a three-way partnership. What do you do?",
+                choices: [
+                    { text: "Accept the 3-way partnership.", nextNode: 'dream_life_ending' },
+                    { text: "Decline and stay solo.", nextNode: 'refuse_p3' }
+                ]
+            },
+            refuse_p3: {
+                title: "Going Solo - Ending",
+                text: "<b>SOLO PATH:</b> You choose to walk alone. You have no further connection with P2 or P3. You must survive in Spain on your own merits. Meanwhile, Player 2 and Player 3 keep working together and find immense success in their plans without you.",
+                choices: [{ text: "Play Again", nextNode: 'start', isRestart: true }]
+            },
+
+            // PATH 3: THE BLUFF
+            choose_3_bluff: {
+                title: "The Broken Trust - Ending",
+                text: "<b>GAME OVER:</b> You tried to play a bluff and outmaneuver Player 2. He sees right through it. Trust is obliterated forever, and there is no turning back. In fact, you run a high risk of turning them into powerful enemies. <br><br>Player 2 and Player 3 cut you out completely, moving forward to achieve their dreams together while you are left stranded.",
+                choices: [{ text: "Play Again", nextNode: 'start', isRestart: true }]
+            }
+        };
+
+        const titleElement = document.getElementById('scene-title');
+        const textElement = document.getElementById('story-text');
+        const choicesContainer = document.getElementById('choices-container');
+
+        function showNode(nodeId) {
+            // Choice A Randomization Logic
+            if (nodeId === 'path_a_business') {
+                const isProfit = Math.random() > 0.5;
+                if (isProfit) {
+                    const profitAmount = Math.floor(Math.random() * 5000) + 2000; // Random profit between $2000 and $7000
+                    storyNodes.path_a_business.text = `You invest your $10,000; P2 invests his time and labor. <br><br><b>Outcome:</b> The business is a massive <b>SUCCESS!</b> You made a clean profit of <b>$${profitAmount}</b>. This joint victory cements an unshakeable bond between you both. <br><br>Next step: You use your strong position to help Player 3 get stable in Europe. Now, all three of you are ready to launch a grand venture.`;
+                } else {
+                    storyNodes.path_a_business.text = `You invest your $10,000; P2 invests his time and labor. <br><br><b>Outcome:</b> Sadly, the market turned and the business faced a <b>LOSS</b>. You lost your financial investment, and P2 lost his hard work. However, because you shared the risk fairly, your bond with P2 remains strong. <br><br>Next step: True to your word, you help Player 3 get stable in Europe so the three of you can try again together.`;
+                }
+            }
+
+            // Choice B Randomization Logic (Halal Lending with Max $2k Reward limit)
+            if (nodeId === 'path_b_lend') {
+                const p2MadeProfit = Math.random() > 0.4;
+                if (p2MadeProfit) {
+                    const mysteryReward = Math.floor(Math.random() * 2001); // Random reward from $0 to $2000
+                    if (mysteryReward > 0) {
+                        storyNodes.path_b_lend.text = `You lend your $10,000 savings to P2. Your money stays perfectly safe. Because you did not fix a return beforehand, it stays 100% Halal. <br><br><b>Outcome:</b> P2 runs a brilliant trade and returns your exact $10,000. Out of pure appreciation for your help, he surprises you with a completely voluntary mystery reward of <b>$${mysteryReward}</b>! Trust is at an all-time high. <br><br>Next step: You help Player 3 get stable in Europe, and the three of you prepare a joint venture.`;
+                    } else {
+                        storyNodes.path_b_lend.text = `You lend your $10,000 savings to P2. Your money stays safe. <br><br><b>Outcome:</b> P2 successfully breaks even in his venture. He returns your exact $10,000 safely with deep gratitude, though no extra gift could be given this time. Your business connection remains excellent. <br><br>Next step: You help Player 3 get stable in Europe, and the three of you prepare a joint venture.`;
+                    }
+                } else {
+                    storyNodes.path_b_lend.text = `You lend your $10,000 savings to P2. <br><br><b>Outcome:</b> P2's trade is delayed, but your capital remains entirely protected. He returns your $10,000 safely. No mystery reward was given, but your friendship is rock solid. <br><br>Next step: You help Player 3 get stable in Europe, and the three of you prepare a joint venture.`;
+                }
+            }
+
+            const node = storyNodes[nodeId];
+            titleElement.innerText = node.title;
+            textElement.innerHTML = node.text;
+            choicesContainer.innerHTML = '';
+
+            node.choices.forEach(choice => {
+                const button = document.createElement('button');
+                button.innerHTML = choice.text;
+                button.classList.add('btn');
+                if (choice.isRestart) {
+                    button.classList.add('btn-restart');
+                }
+                button.addEventListener('click', () => showNode(choice.nextNode));
+                choicesContainer.appendChild(button);
+            });
+        }
+
+        // Start the game
+        showNode('start');
+    </script>
+</body>
+</html>
